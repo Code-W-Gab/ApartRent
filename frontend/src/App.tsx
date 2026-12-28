@@ -6,6 +6,7 @@ import LeasesPage from "./pages/admin/LeasesPage";
 import RentPaymentPage from "./pages/admin/RentPaymentPage";
 import RulesPage from "./pages/admin/RulesPage";
 import AnnouncementsPage from "./pages/admin/AnnouncementsPage";
+import SettingsPage from "./pages/admin/SettingsPage";
 
 export default function App() {
   return(
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/rents&payment" element={<RentPaymentPage/>}/>
         <Route path="/rules" element={<RulesPage/>}/>
         <Route path="/announcements" element={<AnnouncementsPage/>}/>
+        <Route path="/settings" element={<SettingsPage/>}/>
       </Routes>
     </main>
   )

@@ -1,4 +1,4 @@
-import { BookOpen, BuildingComplex, DoorOpen, FileText, LayoutDashboard, Megaphone, UsersRound, WalletMinimal } from "lucide-react"
+import { BookOpen, BuildingComplex, DoorOpen, FileText, LayoutDashboard, Megaphone, Settings, UsersRound, WalletMinimal } from "lucide-react"
 import type React from "react"
 import { Link } from "react-router-dom"
 
@@ -18,6 +18,7 @@ export default function sidebar(){
     { name: "Rent & Payments", icon: WalletMinimal, to: "/rents&payment" }, 
     { name: "House Rules", icon: BookOpen, to: "/rules" }, 
     { name: "Announcements", icon: Megaphone, to: "/announcements" }, 
+    { name: "Settings", icon: Settings, to: "/settings"}
   ]
 
 
@@ -36,7 +37,7 @@ export default function sidebar(){
             const active = location.pathname === nav.to;
 
             return(
-              <Link to={nav.to} key={nav.name} className={`text-gray-300 flex items-center gap-3 px-2.5 py-2.5 rounded-md hover:bg-gray-500 cursor-pointer ${active ? "bg-gray-500 text-white" : ""}`}>
+              <Link to={nav.to} key={nav.name} className={` flex items-center gap-3 px-2.5 py-2.5 rounded-md hover:bg-gray-500 cursor-pointer ${active ? "bg-gray-500 text-[#d4a43c] " : "text-gray-300"}`}>
                 <nav.icon size={20}/>
                 <span>{nav.name}</span>
               </Link>
