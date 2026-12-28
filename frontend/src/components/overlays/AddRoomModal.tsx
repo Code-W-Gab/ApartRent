@@ -118,15 +118,15 @@ export default function AddRoomModal({ onClose, handleCreateRoom }: ModalProps) 
               </label>
               <input 
                 type="text" 
-                className="border border-[#dfe5ed] text-[#526174] px-3 py-2 rounded-md text-sm" 
+                className="border border-[#dfe5ed] text-[#526174] p-3 rounded-lg" 
                 value={status}
                 disabled
               />
             </div>
 
             <div className="col-span-2 space-y-4">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="amenities" className="text-[#526174] text-sm font-medium">Amenities</label>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="amenities" className="text-[#526174] font-medium">Amenities</label>
                 <div className="flex items-center gap-4">
                   {["Air conditioning", "Private bathroom", "Wi-Fi", "Kitchenette"].map(
                     (amenity) => (
@@ -176,8 +176,8 @@ export default function AddRoomModal({ onClose, handleCreateRoom }: ModalProps) 
       </div>
 
       <div className="p-4 flex items-center justify-end gap-3">
-        <button onClick={onClose} className="border border-[#dfe5ed] text-[#526174] px-4 py-1.5 rounded-md hover:border-[#bec1c5] cursor-pointer">Cancel</button>
-        <button onClick={() => handleCreateRoom(roomData, onClose, photos)} className="bg-[#243E59] text-white px-4 py-1.5 rounded-md cursor-pointer">Save room</button>
+        <button onClick={onClose} className="border border-[#dfe5ed] text-[#526174] px-4 py-2 rounded-md hover:border-[#bec1c5] cursor-pointer">Cancel</button>
+        <button onClick={() => handleCreateRoom(roomData, onClose, photos)} className="bg-[#243E59] text-white px-4 py-2 rounded-md cursor-pointer">Save room</button>
       </div>
     </div>
   );

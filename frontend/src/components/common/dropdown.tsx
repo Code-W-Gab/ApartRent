@@ -10,6 +10,7 @@ interface DropdownProps<T extends string | number> {
   dropdownOptions: DropdownOption<T>[];
   value?: T;
   setValue?: (value: T) => void;
+  className?: string;
 }
 
 export default function Dropdown<T extends string | number>({
@@ -17,9 +18,10 @@ export default function Dropdown<T extends string | number>({
   dropdownOptions,
   value,
   setValue,
+  className = "w-full",
 }: DropdownProps<T>) {
   return (
-    <div className="relative">
+    <div className={`relative ${className}`}>
       <select
         id={id}
         value={value}
@@ -32,7 +34,7 @@ export default function Dropdown<T extends string | number>({
             setValue?.(selected.value);
           }
         }}
-        className="w-full appearance-none rounded-lg border border-[#dfe5ed] bg-white px-4 py-3 text-[#526174] focus:outline-1"
+        className="w-full appearance-none rounded-lg border border-[#dfe5ed] bg-white py-3 pl-4 pr-10 text-[#526174] focus:outline-1"
       >
         {dropdownOptions.map((option, index) => (
           <option key={index} value={option.value}>

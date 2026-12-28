@@ -287,7 +287,7 @@ export default function ViewDetailsModal({
                     type="button"
                     onClick={handleSave}
                     disabled={isSaving}
-                    className="rounded-md bg-[#243E59] px-4 py-1.5 text-white enabled:cursor-pointer disabled:opacity-50"
+                    className="rounded-md bg-[#243E59] px-4 py-2 text-white enabled:cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? "Saving..." : "Save room"}
                   </button>

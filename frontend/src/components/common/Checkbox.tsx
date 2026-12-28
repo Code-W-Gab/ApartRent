@@ -16,9 +16,9 @@ export default function Checkbox({
         id={label}
         checked={checked}
         onChange={(event) => setChecked(event.target.checked)}
-        className="size-4"
+        className="size-4.5"
       />
-      <label htmlFor={label} className="text-sm text-gray-600">
+      <label htmlFor={label} className="text-gray-600">
         {label}
       </label>
     </div>

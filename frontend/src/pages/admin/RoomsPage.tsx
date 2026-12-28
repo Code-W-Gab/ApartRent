@@ -116,7 +116,7 @@ export default function RoomsPage() {
             
             <div className="border border-[#dfe5ed] rounded-xl bg-white">
               <div className="p-4 flex items-center justify-between border-b border-[#dfe5ed]">
-                <div className="inline-flex items-center gap-2 w-70 border border-[#dfe5ed] px-3 py-2 rounded-lg">
+                <div className="inline-flex items-center gap-2 w-80 border border-[#dfe5ed] p-3 rounded-lg">
                   <Search size={18} className="text-gray-500"/>
                   <input 
                     type="text" 
@@ -128,21 +128,23 @@ export default function RoomsPage() {
                       setRoomNumberSearch(e.target.value);
                       setPage(1)
                     }}
-                    className="text-sm focus:outline-none text-gray-600 w-full"
+                    className="focus:outline-none text-gray-600 w-full"
                   />
                 </div>
 
                 <div className="flex items-center gap-4">
                   <Dropdown
+                    className="w-36"
                     dropdownOptions={statusOptions}
                     value={statusFilter}
                     setValue={(value) => {
                       setStatusFilter(value);
-                      setPage(1)
+                      setPage(1);
                     }}
                   />
 
                   <Dropdown
+                    className="w-36"
                     dropdownOptions={floorOptions}
                     value={floorFilter}
                     setValue={(value) => {
