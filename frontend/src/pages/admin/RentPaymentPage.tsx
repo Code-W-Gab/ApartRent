@@ -6,6 +6,7 @@ import Invoices from "../../components/common/Invoices";
 import Payment from "../../components/common/Payment";
 import PaymentVerification from "../../components/common/PaymentVerification";
 import { useState } from "react";
+import PageHeader from "../../components/common/PageHeader";
 
 const paymentStatusOptions: DropdownOption<paymentStatus | "">[] = [
   { option: "All leases", value: "" },
@@ -40,26 +41,19 @@ export default function RentPaymentPage() {
   return(
     <main>
       <AdminLayout>
-        <div className="p-6">
-          <header>
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <h3 className="text-xs text-[#D6B36A]">RENT & PAYMENT</h3>
-                <h1 className="text-3xl font-semibold text-[#243E59]">Rent & Payments</h1>
-              </div>
-              <div className="flex items-center gap-3">
-                <button className="flex items-center gap-2 px-4 py-3 rounded-md border border-gray-200 text-gray-500 bg-white cursor-pointer">
-                  <FileText size={18}/>
-                  <span className="text-sm">Generate invoices</span>
-                </button>
-                <button className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
-                  <Plus size={18}/>
-                  <span className="text-sm">Record payment</span>
-                </button>
-              </div>
+        <div>
+          <PageHeader label="RENT & PAYMENT" title="Rent & Payments" description="Track invoices, verify payments, and keep every peso accounted for.">
+            <div className="flex items-center gap-3">
+              <button className="flex items-center gap-2 px-4 py-3 rounded-md border border-gray-200 text-gray-500 bg-white cursor-pointer">
+                <FileText size={18}/>
+                <span className="text-sm">Generate invoices</span>
+              </button>
+              <button className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
+                <Plus size={18}/>
+                <span className="text-sm">Record payment</span>
+              </button>
             </div>
-            <div className="text-gray-500 text-sm mt-2">Track invoices, verify payments, and keep every peso accounted for.</div>
-          </header>
+          </PageHeader>
 
           <section className="mt-8 space-y-8">
            <div className="grid grid-cols-4 gap-6">

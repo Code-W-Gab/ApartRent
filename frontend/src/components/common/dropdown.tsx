@@ -32,7 +32,7 @@ export default function Dropdown<T extends string | number>({
             setValue?.(selected.value);
           }
         }}
-        className="w-full appearance-none rounded-lg border border-[#dfe5ed] bg-white px-4 py-2 pr-10 h-10 text-sm text-[#526174] focus:outline-1"
+        className="w-full appearance-none rounded-lg border border-[#dfe5ed] bg-white px-4 py-3 text-[#526174] focus:outline-1"
       >
         {dropdownOptions.map((option, index) => (
           <option key={index} value={option.value}>

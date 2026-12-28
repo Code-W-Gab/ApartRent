@@ -5,6 +5,7 @@ import Dropdown from "../../components/common/dropdown"
 import { useState } from "react"
 import AddTenantModal from "../../components/overlays/AddTenantModal"
 import { useTenant } from "../../hook/useTenant"
+import PageHeader from "../../components/common/PageHeader"
 
 const tenantsOptions: DropdownOption<tenantStatus | "">[] = [
   { option: "All tenants", value: "" },
@@ -38,22 +39,15 @@ export default function TenantsPage() {
   return(
     <main>
       <AdminLayout>
-        <div className="p-6">
-          <header>
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <h3 className="text-xs text-[#D6B36A]">TENANT DIRECTORY</h3>
-                <h1 className="text-3xl font-semibold text-[#243E59]">Tenants</h1>
-              </div>
-              <div>
-                <button onClick={() => setAddTenantModal(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
-                  <Plus size={18}/>
-                  <span className="text-sm">Add tenant</span>
-                </button>
-              </div>
+        <div>
+          <PageHeader label="TENANT DIRECTORY" title="Tenants" description="Keep your tenant information organized, connected, and easy to find.">
+            <div>
+              <button onClick={() => setAddTenantModal(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
+                <Plus size={18}/>
+                <span className="text-sm">Add tenant</span>
+              </button>
             </div>
-            <div className="text-gray-500 text-sm mt-2">Keep your tenant information organized, connected, and easy to find.</div>
-          </header>
+          </PageHeader>
             
           <section className="mt-8 space-y-8">
             <div className="grid grid-cols-4 gap-4">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AdminLayout from "../../components/layout/AdminLayout";
+import PageHeader from "../../components/common/PageHeader";
 
 const tabs = [
   "Apartment Profile",
@@ -17,16 +18,8 @@ export default function SettingsPage() {
   return (
     <main>
       <AdminLayout>
-        <div className="p-6">
-          <header>
-            <div className="space-y-2">
-              <h3 className="text-xs text-[#D6B36A]">SETTINGS</h3>
-              <h1 className="text-3xl font-semibold text-[#243E59]">Settings</h1>
-            </div>
-            <div className="mt-2 text-sm text-gray-500">
-              The thoughtful details that keep everything running smoothly.
-            </div>
-          </header>
+        <div>
+          <PageHeader label="SETTINGS" title="Settings" description="The thoughtful details that keep everything running smoothly."/>
 
           <section className="mt-8 space-y-8">
             <div className="rounded-xl border border-[#dfe5ed] bg-white">

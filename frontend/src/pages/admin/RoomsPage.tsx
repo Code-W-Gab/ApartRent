@@ -8,6 +8,7 @@ import { useRoom } from "../../hook/useRoom"
 import type { floor, IRoom, status, INav, activeFilter } from "../../types/room.types"
 import Status from "../../components/common/Status"
 import { roomPhotoUrl } from "../../utils/roomPhotoUrl";
+import PageHeader from "../../components/common/PageHeader"
 
 interface DropdownOption<T extends string | number> {
   option: string;
@@ -85,22 +86,15 @@ export default function RoomsPage() {
   return(
     <main>
       <AdminLayout>
-        <div className="p-6">
-          <header>
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <h3 className="text-xs text-[#D6B36A]">ROOMS & OCCUPANCY</h3>
-                <h1 className="text-3xl font-semibold text-[#243E59]">Rooms</h1>
-              </div>
-              <div>
-                <button onClick={() => setIsAddRoomModalOpen(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59]">
-                  <Plus size={18}/>
-                  <span className="text-sm">Add room</span>
-                </button>
-              </div>
+        <div>
+          <PageHeader label="ROOMS & OCCUPANCY" title="Rooms" description="Manage your rooms, welcome new tenants, and make space for what’s next.">
+            <div>
+              <button onClick={() => setIsAddRoomModalOpen(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59]">
+                <Plus size={18}/>
+                <span className="text-sm">Add room</span>
+              </button>
             </div>
-            <div className="text-gray-500 text-sm mt-2">Manage your rooms, welcome new tenants, and make space for what’s next.</div>
-          </header>
+          </PageHeader>
 
           <section className="mt-8 space-y-8">
             <div className="grid grid-cols-4 gap-4">

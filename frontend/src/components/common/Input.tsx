@@ -27,7 +27,7 @@ type InputProps = {
 
 export default function Input(props: InputProps) {
   const className =
-    "border border-[#dfe5ed] text-[#526174] px-3 py-2 rounded-md text-sm";
+    "border border-[#dfe5ed] text-[#526174] px-3 py-3 rounded-lg";
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -47,7 +47,7 @@ export default function Input(props: InputProps) {
           accept="image/*"
           multiple
           onChange={(event) => props.setFiles(event.target.files)}
-          className={`${className} h-10`}
+          className={`${className}`}
         />
       ) : props.type === "textarea" ? (
         <textarea
@@ -67,7 +67,7 @@ export default function Input(props: InputProps) {
           onChange={(event) => props.setValue(event.target.value)}
           min={props.type === "number" ? 0 : undefined}
           step={props.type === "number" ? "1" : undefined}
-          className={`${className} h-10`}
+          className={`${className}`}
         />
       )}
     </div>

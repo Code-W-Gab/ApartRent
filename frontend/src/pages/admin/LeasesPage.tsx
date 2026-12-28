@@ -9,6 +9,7 @@ import { useRoom } from "../../hook/useRoom";
 import { useLease } from "../../hook/useLease";
 import { formatDate } from "../../utils/date";
 import LeaseDetailsModal from "../../components/overlays/LeaseDetailsModal";
+import PageHeader from "../../components/common/PageHeader";
 
 
 const leasesOptions: DropdownOption<leasesStatus | "">[] = [
@@ -26,7 +27,7 @@ export default function LeasesPage() {
   const [fullNameSearch, setFullNameSearch] = useState("")
   const { tenants } = useTenant();
   const { allRooms } = useRoom();
-  const { handleCreateLease, filterLease, leases } = useLease(fullNameSearch);
+  const { handleCreateLease, filterLease} = useLease(fullNameSearch);
 
   const navOption:INav[] = [
     { label: "Active leases", rooms: 14, desc: "Current rental agreements", icon: FileText },
@@ -37,22 +38,15 @@ export default function LeasesPage() {
   return(
     <main>
       <AdminLayout>
-        <div className="p-6">
-          <header>
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <h3 className="text-xs text-[#D6B36A]">LEASE MANAGEMENT</h3>
-                <h1 className="text-3xl font-semibold text-[#243E59]">Leases</h1>
-              </div>
-              <div>
-                <button onClick={() => setIsCreateLeasesModalOpen(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
-                  <Plus size={18}/>
-                  <span className="text-sm">Create lease</span>
-                </button>
-              </div>
+        <div>
+          <PageHeader label="LEASE MANAGEMENT" title="Leases" description="Keep every agreement, renewal, and move-in in one place.">
+           <div>
+              <button onClick={() => setIsCreateLeasesModalOpen(true)} className="flex items-center gap-2 px-4 py-3 rounded-md text-white bg-[#243E59] cursor-pointer">
+                <Plus size={18}/>
+                <span className="text-sm">Create lease</span>
+              </button>
             </div>
-            <div className="text-gray-500 text-sm mt-2">Keep every agreement, renewal, and move-in in one place.</div>
-          </header>
+          </PageHeader>
 
           <section className="mt-8 space-y-8">
             <div className="grid grid-cols-3 gap-6">
