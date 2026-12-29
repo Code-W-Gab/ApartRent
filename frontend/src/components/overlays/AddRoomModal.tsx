@@ -84,6 +84,7 @@ export default function AddRoomModal({ onClose, handleCreateRoom }: ModalProps) 
                 dropdownOptions={floorOptions}
                 value={floor}
                 setValue={setFloor}
+                selectClassName="py-3"
               />
             </Input>
 
@@ -93,6 +94,7 @@ export default function AddRoomModal({ onClose, handleCreateRoom }: ModalProps) 
                 dropdownOptions={roomTypeOptions}
                 value={type}
                 setValue={setType}
+                selectClassName="py-3"
               />
             </Input>
 

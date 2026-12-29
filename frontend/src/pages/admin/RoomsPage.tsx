@@ -5,15 +5,12 @@ import { useState } from "react"
 import ViewDetailsModal from "../../components/overlays/ViewDetailsModal"
 import AddRoomModal from "../../components/overlays/AddRoomModal"
 import { useRoom } from "../../hook/useRoom"
-import type { floor, IRoom, status, INav, activeFilter } from "../../types/room.types"
+import type { floor, IRoom, status, INav, activeFilter, DropdownOption } from "../../types/room.types"
 import Status from "../../components/common/Status"
 import { roomPhotoUrl } from "../../utils/roomPhotoUrl";
 import PageHeader from "../../components/common/PageHeader"
-
-interface DropdownOption<T extends string | number> {
-  option: string;
-  value: T;
-}
+import StatsCard from "../../components/common/StatsCard"
+import { useLease } from "../../hook/useLease"
 
 const floorOptions: DropdownOption<floor | "">[] = [
   { option: "All floors", value: "" },
@@ -55,6 +52,7 @@ export default function RoomsPage() {
     statusFilter || undefined,
     floorFilter || undefined,
   );
+  const { leases } = useLease();
 
   const totalRooms = rooms.length;
   const totalPages = Math.max(1, Math.ceil(totalRooms / pageSize));
@@ -97,26 +95,11 @@ export default function RoomsPage() {
           </PageHeader>
 
           <section className="mt-8 space-y-8">
-            <div className="grid grid-cols-4 gap-4">
-              {navOption.map((nav, index) => {
-                return(
-                  <div key={index} className="border border-[#dfe5ed] bg-white p-4 rounded-xl space-y-2.5">
-                    <div className="flex items-center justify-between text-gray-500">
-                      <h4>{nav.label}</h4>
-                      <div className="border border-[#dfe5ed] flex items-center justify-center p-1 rounded-md bg-gray-100">
-                        <nav.icon size={18}/>
-                      </div>
-                    </div>
-                    <div className="text-3xl font-bold text-[#243E59]">{nav.rooms}</div>
-                    <p className="text-xs text-gray-500">{nav.desc}</p>
-                  </div>
-                )
-              })}
-            </div>
+            <StatsCard navOption={navOption} className="grid grid-cols-4 gap-4"/>
             
             <div className="border border-[#dfe5ed] rounded-xl bg-white">
               <div className="p-4 flex items-center justify-between border-b border-[#dfe5ed]">
-                <div className="inline-flex items-center gap-2 w-80 border border-[#dfe5ed] p-3 rounded-lg">
+                <div className="inline-flex items-center gap-2 w-80 border border-[#dfe5ed] px-3 py-2 rounded-lg">
                   <Search size={18} className="text-gray-500"/>
                   <input 
                     type="text" 
@@ -135,6 +118,7 @@ export default function RoomsPage() {
                 <div className="flex items-center gap-4">
                   <Dropdown
                     className="w-36"
+                    selectClassName="py-2"
                     dropdownOptions={statusOptions}
                     value={statusFilter}
                     setValue={(value) => {
@@ -145,6 +129,7 @@ export default function RoomsPage() {
 
                   <Dropdown
                     className="w-36"
+                    selectClassName="py-2"
                     dropdownOptions={floorOptions}
                     value={floorFilter}
                     setValue={(value) => {
@@ -183,9 +168,18 @@ export default function RoomsPage() {
                     rooms.length === 0 
                     ? <div className="col-span-3 text-sm text-gray-500">No rooms found. Try a different room number or add a room.</div>
                     : paginatedRooms.map((room) => {
+
+                      const tenantName = room.status === "Occupied"
+                        ? leases.find(
+                            (lease) =>
+                              lease.room === room._id &&
+                              (lease.status === "Active" || lease.status === "Ending Soon")
+                          )?.tenantName
+                        : undefined;
+
                       return(
                         <div key={room._id} className="border border-[#dfe5ed] rounded-lg">
-                          <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-t-lg bg-gray-200">
+                          <div className="relative flex h-50 items-center justify-center overflow-hidden rounded-t-lg bg-gray-200">
                             {room.photos?.[0] ? (
                               <img
                                 src={roomPhotoUrl(room.photos[0])}
@@ -202,26 +196,32 @@ export default function RoomsPage() {
                               filterType={isActiveFilter}
                             />
 
-                            <div className="absolute bottom-2 left-4 rounded bg-white/90 px-2 py-1 text-sm text-gray-700">
+                            <div className="absolute bottom-2 left-4 rounded bg-white/90 px-2 py-1 text-sm text-gray-500">
                               {room.floor} / {room.roomNumber}
                             </div>
                           </div>
 
-                          <div className="p-4 space-y-3">
-                            <h1 className="text-lg font-medium">Room {room.roomNumber}</h1>
+                          <div className="p-4 space-y-3.5">
+                            <h1 className="text-lg font-bold text-[#243E59]">Room {room.roomNumber}</h1>
                             <div className="text-sm text-gray-500">{room.type} - Floor {room.floor}</div>
                             <div >
-                              <span className="text-2xl font-medium">₱{room.monthlyRent}</span>
+                              <span className="text-3xl font-bold text-[#243E59]">₱{room.monthlyRent}</span>
                               <span className="text-sm text-gray-500"> / month</span>
                             </div> 
                             <div className="flex items-center gap-2 text-gray-500 text-sm">
                               <UserRound size={16}/>
-                              <span>Gabriel Concepcion</span>
+                              <span>
+                                {
+                                  room.status === "Occupied"
+                                  ? tenantName ?? "Tenant unavailable"
+                                  : "Ready for a new tenant "
+                                }
+                              </span>
                             </div>
                             <button onClick={() => {
                               setIsViewDetailsModalOpen(true)
                               setSelectedRoom(room)
-                            }} className="flex items-center justify-between w-full border border-[#dfe5ed] text-gray-700 px-3 py-1.5 rounded-md cursor-pointer hover:border-gray-500">
+                            }} className="flex items-center justify-between w-full border border-[#dfe5ed] text-gray-700 font-medium px-4 py-2.5 rounded-lg cursor-pointer hover:border-gray-500">
                               <span>View details</span>
                               <ArrowRight size={18}/>
                             </button>

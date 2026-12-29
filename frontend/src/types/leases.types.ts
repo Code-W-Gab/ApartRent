@@ -33,16 +33,17 @@ export interface filterLease {
 
 export interface ILease {
   _id: string
-  tenant: string;
-  room: string;
-  startDate: string;
-  endDate: string;
-  monthlyRent: number;
-  securityDeposit?: number;
-  dueDay?: dueDateStatus;
-  gracePeriod?: number;
-  instruction?: string;
-  status?: leasesStatus;
+  tenantName: string
+  tenant: string
+  room: string
+  startDate: string
+  endDate: string
+  monthlyRent: number
+  securityDeposit?: number
+  dueDay?: dueDateStatus
+  gracePeriod?: number
+  instruction?: string
+  status?: leasesStatus
 }
 
 export type createLeaseDTO = Omit<ILease, "_id">

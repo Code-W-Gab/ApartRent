@@ -7,6 +7,11 @@ export interface INav {
   icon: React.ElementType
 }
 
+export interface DropdownOption<T extends string | number> {
+  option: string;
+  value: T;
+}
+
 export type activeFilter = | "grid" | "list"
 
 export type status = 
