@@ -10,6 +10,7 @@ import { useRoom } from "../../hook/useRoom";
 interface ModalProps {
   onClose: () => void;
   room: IRoom;
+  tenantName: string
   handleUpdateRoom: ReturnType<typeof useRoom>["handleUpdateRoom"];
   handleDeleteRoom: ReturnType<typeof useRoom>["handleDeleteRoom"];
 }
@@ -18,7 +19,6 @@ interface DropdownOption<T> {
   option: string;
   value: T;
 }
-
 
 const floorOptions: DropdownOption<floor>[] = [
   { option: "1", value: 1 },
@@ -42,6 +42,7 @@ const statusTypeOptions: DropdownOption<status>[] = [
 export default function ViewDetailsModal({
   onClose,
   room,
+  tenantName,
   handleUpdateRoom,
   handleDeleteRoom,
 }: ModalProps) {
@@ -144,6 +145,7 @@ export default function ViewDetailsModal({
                       dropdownOptions={floorOptions}
                       value={floor}
                       setValue={setFloor}
+                      selectClassName="py-3"
                     />
                   </Input>
 
@@ -153,6 +155,7 @@ export default function ViewDetailsModal({
                       dropdownOptions={roomTypeOptions}
                       value={type}
                       setValue={setType}
+                      selectClassName="py-3"
                     />
                   </Input>
 
@@ -178,6 +181,7 @@ export default function ViewDetailsModal({
                       dropdownOptions={statusTypeOptions}
                       value={status}
                       setValue={setStatus}
+                      selectClassName="py-3"
                     />
                   </Input>
 
@@ -324,7 +328,7 @@ export default function ViewDetailsModal({
                 </div>
                 <div className="p-4 space-y-1">
                   <p className="text-gray-500 text-sm">Current tenant</p>
-                  <h2 className="text-xl font-medium">Alex Santos</h2>
+                  <h2 className="text-xl font-medium">{tenantName}</h2>
                 </div>
               </div>
 

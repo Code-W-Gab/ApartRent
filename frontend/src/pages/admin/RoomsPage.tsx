@@ -31,6 +31,7 @@ export default function RoomsPage() {
   const [isViewDetailsModalOpen, setIsViewDetailsModalOpen] = useState<boolean>(false)
   const [isAddRoomModalOpen, setIsAddRoomModalOpen] = useState<boolean>(false);
   const [selectedRoom, setSelectedRoom] = useState<IRoom | null>(null);
+  const [selectedTenantName, setSelectedTenantName] = useState("");
   const [roomNumberSearch, setRoomNumberSearch] = useState(""); 
   const [statusFilter, setStatusFilter] = useState<status | "">("");
   const [floorFilter, setFloorFilter] = useState<floor | "">("");
@@ -191,10 +192,11 @@ export default function RoomsPage() {
                               <DoorOpen size={40} />
                             )}
 
-                            <Status
-                              status={room.status}
-                              filterType={isActiveFilter}
-                            />
+                            <div className="absolute top-2 right-2">
+                              <Status
+                                status={room.status}
+                              />
+                            </div>
 
                             <div className="absolute bottom-2 left-4 rounded bg-white/90 px-2 py-1 text-sm text-gray-500">
                               {room.floor} / {room.roomNumber}
@@ -221,6 +223,7 @@ export default function RoomsPage() {
                             <button onClick={() => {
                               setIsViewDetailsModalOpen(true)
                               setSelectedRoom(room)
+                              setSelectedTenantName(tenantName ?? "Not assigned")
                             }} className="flex items-center justify-between w-full border border-[#dfe5ed] text-gray-700 font-medium px-4 py-2.5 rounded-lg cursor-pointer hover:border-gray-500">
                               <span>View details</span>
                               <ArrowRight size={18}/>
@@ -231,44 +234,51 @@ export default function RoomsPage() {
                     })
                   }
                 </div>
-              : <div className="border-b border-[#dfe5ed]">
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)] *:min-w-0 *:wrap-anywhere items-center gap-4 p-4 text-sm bg-[#F6F8FB] text-gray-500 ">
-                    <span>Room</span>
-                    <span>Type</span>
-                    <span>Monthly rent</span>
-                    <span>Tenant</span>
-                    <span>Status</span>
-                    <span>Action</span>
-                  </div>
+                // LIST ROOMS
+              : <table className="w-full table-fixed border-b border-[#dfe5ed]">
+                  <thead>
+                    <tr className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)] *:min-w-0 *:wrap-anywhere items-center gap-4 p-4 text-sm bg-[#F6F8FB] text-gray-500 ">
+                      <td>Room</td>
+                      <td>Type</td>
+                      <td>Monthly rent</td>
+                      <td>Tenant</td>
+                      <td>Status</td>
+                      <td>Action</td>
+                    </tr>
+                  </thead>
 
                   {
                     rooms.length === 0 
                     ? <div className="col-span-3 text-sm text-gray-500 p-4">No rooms found. Try a different room number or add a room.</div>
                     : paginatedRooms.map((room) => {
                       return(
-                        <div key={room._id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)] *:min-w-0 *:wrap-anywhere] items-center gap-4 px-4 py-3 text-sm text-gray-500">
-                          <span className="text-gray-600 font-medium">Room {room.roomNumber}</span>
-                          <span>{room.type}</span>
-                          <span>₱{room.monthlyRent}</span>
-                          <span>Gabriel Concepcion</span>
-                          <div>
-                            <Status status={room.status} filterType={isActiveFilter}/>
-                          </div>
-                          <button 
-                            onClick={() => {
-                              setIsViewDetailsModalOpen(true)
-                              setSelectedRoom(room)
-                            }} 
-                            className="flex flex-wrap items-center gap-1.5 hover:underline hover:text-gray-700 cursor-pointer"
-                          >
-                            <span>Details</span>
-                            <ArrowUpRight size={16}/>
-                          </button>
-                        </div>
+                        <tbody>
+                          <tr key={room._id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.8fr)] *:min-w-0 *:wrap-anywhere items-center gap-4 px-4 py-3 text-gray-500">
+                            <td className="text-gray-600 font-medium">Room {room.roomNumber}</td>
+                            <td>{room.type}</td>
+                            <td>₱{room.monthlyRent}</td>
+                            <td>Gabriel Concepcion Gabriel Concepcion Gabriel Concepcion Gabriel Concepcion</td>
+                            <td>
+                              <Status status={room.status}/>
+                            </td>
+                            <td>
+                              <button 
+                                onClick={() => {
+                                  setIsViewDetailsModalOpen(true)
+                                  setSelectedRoom(room)
+                                }} 
+                                className="flex flex-wrap items-center gap-1.5 hover:underline hover:text-gray-700 cursor-pointer"
+                              >
+                                <span>Details</span>
+                                <ArrowUpRight size={16}/>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
                       )
                     })
                   }
-                </div>
+                </table>
               }
 
               <div className="p-4 flex flex-wrap items-center justify-between gap-3">
@@ -315,6 +325,7 @@ export default function RoomsPage() {
               <div className="z-50">
               <ViewDetailsModal
                 room={selectedRoom}
+                tenantName={selectedTenantName}
                 handleUpdateRoom={handleUpdateRoom}
                 handleDeleteRoom={handleDeleteRoom}
                 onClose={() => {
