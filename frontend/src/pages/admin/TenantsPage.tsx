@@ -10,6 +10,7 @@ import StatsCard from "../../components/common/StatsCard"
 import { useLease } from "../../hook/useLease"
 import { formatDate } from "../../utils/date"
 import { useRoom } from "../../hook/useRoom"
+import { getInitials } from "../../utils/initials"
 
 const tenantsOptions: DropdownOption<tenantStatus | "">[] = [
   { option: "All tenants", value: "" },
@@ -107,14 +108,14 @@ export default function TenantsPage() {
                       <div key={tenant._id} className="grid grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] *:min-w-0 *:wrap-anywhere items-center gap-4 p-4 text-gray-500 ">
                         <div className="flex items-center gap-2">
                           <div className="rounded-full flex items-center justify-center size-9 text-sm font-medium text-red-600 bg-red-100">
-                            GC
+                            {getInitials({fullName: tenant.fullName})}
                           </div>
                           <div className="flex flex-col">
                             <span className="text-gray-600 font-medium">{tenant.fullName}</span>
                             <span className="text-xs">{tenant.emailAddress}</span>
                           </div>
                         </div>
-                        <span>{roomNumber?? "N/A"}</span>
+                        <span>{roomNumber?? "Unassigned"}</span>
                         <span>{formatDate(leaseTenant?.endDate)}</span>
                         <span>₱{leaseTenant?.monthlyRent}</span>
                         <span>₱0</span>
